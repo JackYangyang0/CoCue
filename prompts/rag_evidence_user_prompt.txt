@@ -1,0 +1,24 @@
+Classify the business and data category and determine the security grade using the retrieved securities and futures standard excerpts.
+
+Input may be a masked row. Base your analysis on table_name, table_comment, field_name, and field_comment in database_context, the field set, and the business context. Ignore masked_record values, even if they look like natural language, identifiers, or names. If a value conflicts with the field or table metadata, rely on the metadata and the retrieved standard. If an English field identifier conflicts with its database comment, use the comment and business context. For fields without comments, infer meaning from identifier tokens and context and describe any uncertainty in explanation.
+
+When multiple categories apply, select the primary category using impact, sensitivity, and the strength of the evidence. Describe secondary categories in explanation. If the fields indicate trades, positions, investor accounts, credit or risk ratings, contracts, margin financing, securities lending, options, futures, products, or market data, prioritize the corresponding excerpts.
+
+Input to label
+{data_description}
+
+Parsed input metadata
+{field_metadata}
+
+RAG retrieval query
+{retrieval_query}
+
+Retrieved evidence
+{retrieved_standard_context}
+
+Use the first and second business and data hierarchy levels, and a third data level when needed. Use the grade defined by the standard and explain the affected parties, scope, and severity. Evaluate personal information, account funds, trading and settlement, positions and assets, risk and credit, regulatory reporting, and technical security settings carefully. Prefer the structured path, level, level_name, and source_pages when present. In standard_evidence, cite chunk_id and source_pages or page, and include an excerpt. The application computes ECS from retrieval scores.
+
+Output JSON template
+{output_json_schema}
+
+Return only the complete JSON object in English, with every field in the template. Use "unknown" when a string cannot be determined.

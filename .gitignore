@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.venv/
+.DS_Store
+.env
+.env.*
+/config/*.local.yaml
+/data/rag_index/
+/data/history_labels.*
+/data/classification_rag.before_*.jsonl
+/outputs/

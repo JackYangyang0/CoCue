@@ -1,0 +1,101 @@
+{
+  "standard": "GB/T 42775-2023 Guidelines for Data Classification and Grading for Data Security Risk Prevention and Control in the Securities and Futures Industry",
+  "source_pdf": "GB-T-42775-2023.pdf",
+  "source_clauses": {
+    "level_identifier": "7.3.2.1",
+    "level_features": "7.3.2.2 and 7.3.2.4",
+    "grading_steps": "7.3.3",
+    "grading_rule_table": "7.3.4 Table 4"
+  },
+  "level_scale": {
+    "4": {
+      "level_name": "Very High",
+      "importance": "Very High",
+      "feature": "A breach of data security or loss of data generally has a severe, widespread impact across institutions in one or more subsectors or industries. Large or very large institutions use the data for critical business functions. Access is usually limited to specific people on a need-to-know basis.",
+      "rule_summary": "Assign Level 4 when severe impact spans multiple subsectors or multiple institutions within one subsector. Apply Level 4 to customers affected across multiple institutions within a subsector as specified in the grading rules."
+    },
+    "3": {
+      "level_name": "High",
+      "importance": "High",
+      "feature": "A breach of data security or loss of data generally has a severe impact within one institution. The data supports critical business functions and is typically available only to specific people on a need-to-know basis.",
+      "rule_summary": "Assign Level 3 when the impact is severe, affects the institution or its customers, and is confined to one institution."
+    },
+    "2": {
+      "level_name": "Medium",
+      "importance": "Medium",
+      "feature": "A breach of data security or loss of data generally has a moderate or minor impact within one institution. The data supports routine business, often including internal administration and office work, and is generally available only to a limited audience.",
+      "rule_summary": "Assign Level 2 when the impact is confined to one institution and is moderate or minor for the institution, or moderate for customers."
+    },
+    "1": {
+      "level_name": "Low",
+      "importance": "Low",
+      "feature": "A breach of data security or loss of data generally has limited impact, with minor or no consequences. The data can generally be publicly disclosed, accessed, or used.",
+      "rule_summary": "Assign Level 1 when the impact is confined to one institution and there is no impact on the institution, or minor or no impact on customers."
+    }
+  },
+  "grading_rules": [
+    {
+      "impact_scope": "Multiple subsectors",
+      "impact_object": "Subsector",
+      "impact_degree": "Severe",
+      "importance": "Very High",
+      "level": 4
+    },
+    {
+      "impact_scope": "Multiple institutions within a subsector",
+      "impact_object": "Institution",
+      "impact_degree": "Severe",
+      "importance": "Very High",
+      "level": 4
+    },
+    {
+      "impact_scope": "Multiple institutions within a subsector",
+      "impact_object": "Customers",
+      "impact_degree": "Severe",
+      "importance": "Very High",
+      "level": 4
+    },
+    {
+      "impact_scope": "Single institution",
+      "impact_object": "Institution",
+      "impact_degree": "Severe",
+      "importance": "High",
+      "level": 3
+    },
+    {
+      "impact_scope": "Single institution",
+      "impact_object": "Customers",
+      "impact_degree": "Severe",
+      "importance": "High",
+      "level": 3
+    },
+    {
+      "impact_scope": "Single institution",
+      "impact_object": "Institution",
+      "impact_degree": "Moderate or minor",
+      "importance": "Medium",
+      "level": 2
+    },
+    {
+      "impact_scope": "Single institution",
+      "impact_object": "Customers",
+      "impact_degree": "Moderate",
+      "importance": "Medium",
+      "level": 2
+    },
+    {
+      "impact_scope": "Single institution",
+      "impact_object": "Institution",
+      "impact_degree": "None",
+      "importance": "Low",
+      "level": 1
+    },
+    {
+      "impact_scope": "Single institution",
+      "impact_object": "Customers",
+      "impact_degree": "Minor or none",
+      "importance": "Low",
+      "level": 1
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "classification": {
+    "business_level_1": "Trading / Regulation / Disclosure / Other / unknown",
+    "business_level_2": "Second-level business category",
+    "data_level_1": "Primary data category",
+    "data_level_2": "Secondary data category",
+    "data_level_3": "Optional field or data item category",
+    "data_form": "Field / Table / Masked row / API / Log / Report / Data file"
+  },
+  "grading": {
+    "level": 1,
+    "importance": "Low / Medium / High / Very High",
+    "impact_object": "Industry / Institution / Customers / Employees / Market",
+    "impact_scope": "Multiple industries / Multiple institutions / Single institution / Group of customers / Single customer",
+    "impact_degree": "Severe / Moderate / Minor / None",
+    "grading_reason": "Cite the retrieved standard evidence"
+  },
+  "standard_evidence": [
+    {
+      "chunk_id": "classification_rag_xxx",
+      "page": 0,
+      "source_pages": [0],
+      "classification_path": "Trading-Settlement Management-Positions",
+      "standard_excerpt": "Excerpt from the standard",
+      "supports": "Classification or grade supported by this excerpt"
+    }
+  ],
+  "processing_requirement": "Recommended data governance action",
+  "ECS": {
+    "score_source": "rag_match_rate",
+    "evidence_confidence": 0.0,
+    "rag_match_rate": 0.0,
+    "reason": "Describe how the excerpt supports the classification and grade. The application calculates confidence from RAG scores."
+  },
+  "explanation": "Explain the primary label and any secondary categories in a masked row"
+}

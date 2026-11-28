@@ -1,0 +1,98 @@
+qwen_local:
+  provider: requests
+  model: DeepSeekV4Flash
+  endpoint: ""
+  api_key: EMPTY
+  temperature: 0.0
+  max_tokens: 8192
+  timeout: 120
+  direct_max_tokens: 512
+  consistency_max_tokens: 1024
+  consistency_disable_thinking: true
+
+embedding:
+  provider: openai_compatible
+  model_name: qwen3embedding8b
+  endpoint: ""
+  api_key: EMPTY
+  timeout: 120
+  normalize: true
+  device: auto
+  batch_size: 8
+  max_length: 512
+
+rag:
+  chunk_size: 900
+  chunk_overlap: 120
+  top_k: 6
+  rule_top_k: 3
+  candidate_pool_size: 8
+  output_top_k: 5
+  rule_min_score: 4.0
+  index_dir: data/rag_index
+  classification_jsonl: data/classification_rag.jsonl
+  classification_level_mapping: data/classification_level_mapping.json
+  standard_pdf: null
+  system_prompt_path: prompts/rag_evidence_system_prompt.txt
+  user_prompt_path: prompts/rag_evidence_user_prompt.txt
+  output_schema_path: prompts/rag_evidence_output_schema.txt
+
+history:
+  history_file: data/history_labels.jsonl
+  similarity_method: tfidf
+  bert_model_name: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+  top_k: 5
+  min_retrieval_score: 0.05
+  # Prevent target leakage when history and evaluation share table schemas.
+  exclude_current_table: true
+
+consistency_weights:
+  ECS: 0.30
+  MVCS: 0.20
+  RCS: 0.20
+  # HCS: 0.10
+  CCS: 0.20
+
+auxiliary_reranking:
+  auxiliary_margin: 0.08
+  auxiliary_opposition_tolerance: 0.03
+  gcs_margin: 0.02
+  # HCS may only adjust candidates already tied on non-history evidence.
+  hcs_tie_margin: 0.03
+  hcs_max_adjustment: 0.02
+
+baseline:
+  llm_direct:
+    max_workers: 10
+  llm_rag:
+    max_workers: 10
+
+mysql:
+  host: localhost
+  port: 3306
+  database: ""
+  user: ""
+  password:
+  charset: utf8mb4
+  connect_timeout: 10
+  read_timeout: 60
+  write_timeout: 60
+  sample_per_table: 1000
+  max_workers: 30
+  sampling_strategy: limit
+  output_samples_json: outputs/mysql_labeling_samples.json
+  output_samples_jsonl: outputs/mysql_labeling_samples.jsonl
+  output_jsonl: outputs/mysql_mcc_labeling_results.jsonl
+  output_labels_jsonl: outputs/mysql_mcc_security_labels.jsonl
+  output_summary: outputs/mysql_mcc_labeling_summary.json
+  tables: []
+
+postgres:
+  host: localhost
+  port: 5432
+  database: ""
+  user: ""
+  password: ""
+  table: classify
+  id_column: id
+  description_column: data_description

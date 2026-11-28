@@ -1,0 +1,10 @@
+Input to label
+{data_description}
+
+Complete catalog (one classification path and its security level per line)
+{classification_catalog}
+
+Return up to {top_k} unique candidates in descending order of fit. Return only classification_path, security_level, and confidence for each candidate. Copy the full path and its corresponding level exactly from the catalog. Confidence must be between 0 and 1. If a classification cannot be determined, use "unknown" for the path and level and 0 for confidence.
+
+Output JSON template
+{output_json_schema}
